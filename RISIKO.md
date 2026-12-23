@@ -7,6 +7,7 @@
 | Salah ketik, disamarkan (`b3nsin`), atau ditempel (`korekapi`) | Dicocokkan dengan toleransi satu huruf dan penggantian angka |
 | Salah ketik barang biasa (`brocoli`) merepotkan petugas | Dibaca sebagai kata terdekat dan ditampilkan, asalkan tidak mirip istilah B3 |
 | B3 disembunyikan di baris barang biasa | Semua kata di baris diperiksa, tidak berhenti di kata pertama |
+| Manifes ditulis dalam bahasa Inggris, termasuk bentuk jamak | Kamus memuat dua bahasa. Istilah yang belum ada tetap diminta dicek |
 | Pengirim menulis "bukan B3" | Tulisan itu tidak membebaskan barang, dan petugas diminta mengecek SDS |
 | "Bakso mercon" dianggap petasan | Ada daftar frasa pengecualian, hanya untuk kata di dalam frasa itu |
 | Nomor UN salah atau tidak cocok dengan nama barang | Ditandai sebagai ketidakcocokan |
@@ -42,6 +43,8 @@ Semua soal dibuat sendiri, jadi angka ini bukan bukti ketelitian di lapangan. Uk
 | 1, ditulis sebelum kamus | 103 | 102 | 1 | 0 | 0 dari 70 | 0 |
 | 2, percobaan pertama | 107 | 67 | 38 | 2 | 0 dari 50 | 34 |
 | 3, percobaan pertama setelah perbaikan | 60 | 38 | 19 | 3 | 0 dari 30 | 9 |
+| 4, bahasa Inggris, percobaan pertama | 65 | 56 | 9 | 0 | 0 dari 30 | 25 |
+| 5, bahasa Inggris setelah perbaikan | 55 | 33 | 22 | 0 | 0 dari 30 | 16 |
 
 Lima barang tanpa tanda pada percobaan pertama: alat pancing, kasur bekas, biji plastik, pasir besi, dan pakan ternak curah. Tiga yang pertama sekarang ikut ditanyakan. Dua lainnya dinilai bukan B3.
 

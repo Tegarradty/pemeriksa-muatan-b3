@@ -105,7 +105,9 @@ function periksaBaris(asli, nomor) {
   for (let n = PANJANG_MAKS; n > 0; n--) for (let i = 0; i + n <= kata.length; i++) {
     if (dipakai.slice(i, i + n).some(Boolean)) continue;
     const frasa = kata.slice(i, i + n).map((x) => x.k).join(' ');
-    const kunci = ISTILAH.has(frasa) ? frasa : n === 1 && frasa.endsWith('nya') && ISTILAH.has(frasa.slice(0, -3)) ? frasa.slice(0, -3) : null;
+    // Bentuk jamak bahasa Inggris: "fire extinguishers" -> "fire extinguisher"
+    const tunggal = frasa.length > 4 && frasa.endsWith('s') ? frasa.slice(0, -1) : '';
+    const kunci = ISTILAH.has(frasa) ? frasa : ISTILAH.has(tunggal) ? tunggal : n === 1 && frasa.endsWith('nya') && ISTILAH.has(frasa.slice(0, -3)) ? frasa.slice(0, -3) : null;
     if (kunci === null) continue;
     const e = ISTILAH.get(kunci);
     dipakai.fill(true, i, i + n);
@@ -117,7 +119,7 @@ function periksaBaris(asli, nomor) {
   const dibaca = [];
   for (let i = 0; i < kata.length; i++) {
     const { k, dari } = kata[i];
-    if (dipakai[i] || angka(k) || KATA_BANTU.has(k) || KATA_BIASA.has(k)) continue;
+    if (dipakai[i] || angka(k) || KATA_BANTU.has(k) || KATA_BIASA.has(k) || (k.length > 3 && k.endsWith('s') && KATA_BIASA.has(k.slice(0, -1)))) continue;
     if (KATA_FORMULIR.has(k)) { asing.push(k); continue; }
     const ubah = /\d/.test(k) && /\p{L}/u.test(k) ? k.replace(/[01345]/g, (d) => ANGKA_HURUF[d]) : k;
     const tepat = RAPAT.get(ubah);

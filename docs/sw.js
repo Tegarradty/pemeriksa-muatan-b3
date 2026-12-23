@@ -1,5 +1,5 @@
 // Menyimpan aplikasi supaya tetap bisa dibuka tanpa internet. Isi manifes tidak pernah disimpan di sini.
-const VERSI = 'b402b4373106';
+const VERSI = '057b2fb65344';
 const INTI = ["./","aplikasi.webmanifest","app.js","gaya.css","ikon.svg","index.html","kode/baca-berkas.js","kode/kamus.js","kode/periksa.js","kode/ringkasan.js","pustaka/fflate/browser.js"];
 const TAMBAHAN = ["pustaka/unpdf/index.mjs","pustaka/unpdf/pdfjs-decoders-workerd.mjs","pustaka/unpdf/pdfjs-decoders.mjs","pustaka/unpdf/pdfjs-jbig2.mjs","pustaka/unpdf/pdfjs-jbig2_nowasm_fallback.mjs","pustaka/unpdf/pdfjs-loader.mjs","pustaka/unpdf/pdfjs-openjpeg.mjs","pustaka/unpdf/pdfjs-openjpeg_nowasm_fallback.mjs","pustaka/unpdf/pdfjs-rolldown-runtime.mjs","pustaka/unpdf/pdfjs.mjs"];
 const NAMA = `muatan-b3-${VERSI}`;
