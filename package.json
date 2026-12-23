@@ -1,0 +1,20 @@
+{
+  "name": "pemeriksa-muatan-b3",
+  "version": "1.0.0",
+  "description": "Menandai muatan truk yang mungkin termasuk barang berbahaya dan perlu ditanyakan sebelum naik kapal",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "bangun": "node src/bangun.js",
+    "ukur": "node src/ukur.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "unpdf": "^3.1.0"
+  }
+}

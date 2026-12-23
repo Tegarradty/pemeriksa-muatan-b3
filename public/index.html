@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Aturan ini membuat browser menolak pengiriman data ke situs lain -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' '%SIDIK%'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Cari barang berbahaya di daftar muatan truk sebelum naik kapal.">
+<meta name="theme-color" content="#1c1f22">
+<title>Pemeriksa Muatan B3</title>
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="manifest" href="aplikasi.webmanifest">
+<link rel="stylesheet" href="gaya.css">
+<script type="importmap">%PETA%</script>
+</head>
+<body>
+<header>
+  <h1>Pemeriksa Muatan B3</h1>
+  <p>Cari barang berbahaya di daftar muatan truk sebelum naik kapal.</p>
+</header>
+<main>
+  <p id="mesin" class="pesan salah">Aplikasi belum siap. Kalau tulisan ini tidak hilang, perbarui browser lalu buka lagi.</p>
+  <p id="versi" class="pesan" hidden>Versi baru sudah ada. <button type="button" id="perbarui">Perbarui</button></p>
+
+  <section class="masukan">
+    <label for="muatan">Daftar muatan, satu barang per baris</label>
+    <textarea id="muatan" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Beras 200 karung&#10;Aki 40 dus&#10;Cairan pembersih"></textarea>
+    <div class="aksi">
+      <button type="button" id="cek" class="utama">Periksa</button>
+      <label class="tombol">Ambil dari berkas<input id="berkas" type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt,.docx,.pdf"></label>
+      <button type="button" id="contoh">Isi contoh</button>
+      <button type="button" id="kosongkan">Kosongkan</button>
+    </div>
+    <p class="kecil">Excel, CSV, Word, atau PDF. Semua diproses di perangkat ini, tidak dikirim ke mana pun.</p>
+    <div id="pesan" class="pesan" role="status" hidden></div>
+  </section>
+
+  <section id="hasil" hidden>
+    <p id="basi" class="pesan" hidden>Daftar muatan berubah. Tekan Periksa lagi.</p>
+    <div id="putusan" aria-live="polite"><h2 id="judul" tabindex="-1"></h2><p id="saran"></p><p id="hitung" class="kecil"></p></div>
+    <div id="aturan" hidden>
+      <p><strong>Kalau benar B3:</strong> kendaraannya wajib dilaporkan ke Operator Pelabuhan, dan kapal yang mengangkutnya tidak boleh membawa penumpang.</p>
+      <p class="kecil">Dasar: <a href="https://peraturan.go.id/files/bn1411-2017.pdf" target="_blank" rel="noopener noreferrer">PM 103 Tahun 2017</a>. Cek juga aturan terbaru di pelabuhanmu.</p>
+    </div>
+    <div id="gabungan" hidden><h3>Jangan satu ruang sebelum dicek</h3><ul></ul></div>
+    <ol id="daftar"></ol>
+    <button type="button" id="lagi" hidden></button>
+    <details id="tanpa" hidden><summary></summary><p class="kecil">Tidak ada katanya di kamus B3. Nama barang bisa salah tulis, jadi tetap cocokkan dengan isi truk.</p><ul></ul></details>
+    <div class="laporan">
+      <label for="kendaraan">Nomor kendaraan (boleh kosong)</label>
+      <input id="kendaraan" type="text" maxlength="20" autocomplete="off">
+      <div class="aksi"><button type="button" id="salin">Salin ringkasan</button><button type="button" id="cetak">Cetak atau simpan PDF</button></div>
+      <p id="info-salin" class="kecil" role="status"></p>
+      <textarea id="teks-salin" rows="8" readonly hidden aria-label="Ringkasan untuk disalin"></textarea>
+    </div>
+  </section>
+</main>
+<footer>
+  <p id="penutup"></p>
+  <p class="kecil">Kamus versi <span id="versi-kamus"></span>. Kelas dan nomor UN dicocokkan dengan <a href="https://www.ecfr.gov/current/title-49/section-172.101" target="_blank" rel="noopener noreferrer">49 CFR 172.101</a> dan bisa berbeda dari IMDG Code. Proyek portofolio, belum diperiksa ahli B3.</p>
+</footer>
+<pre id="lembar-cetak" aria-hidden="true"></pre>
+<script type="module" src="app.js"></script>
+</body>
+</html>
